@@ -1,0 +1,567 @@
+:root {
+  --cream: #f2e7c9;
+  --paper: #eadcae;
+  --ink: #102b2c;
+  --deep: #082f3b;
+  --deep-2: #0f4c56;
+  --teal: #2aa198;
+  --green: #61b15a;
+  --yellow: #f0c84b;
+  --red: #8f2f3f;
+  --gray: #9d9a8b;
+  --line: #173f46;
+  --shadow: #061a1e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(240, 200, 75, 0.16), transparent 32%),
+    linear-gradient(135deg, #103f47 0%, #092a32 45%, #081d26 100%);
+  font-family: "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0;
+}
+
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.04) 1px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  mix-blend-mode: soft-light;
+}
+
+.lab-header,
+.lab-footer,
+.panel {
+  border: 4px solid var(--line);
+  box-shadow: 8px 8px 0 var(--shadow), inset 2px 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.lab-header {
+  max-width: 1280px;
+  margin: 18px auto;
+  padding: 22px;
+  background: var(--cream);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 5px 10px;
+  color: var(--cream);
+  background: var(--red);
+  border: 2px solid var(--line);
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: var(--deep);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: var(--deep-2);
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.lab-shell {
+  display: grid;
+  grid-template-columns: 250px minmax(380px, 1fr) 330px;
+  gap: 18px;
+  max-width: 1280px;
+  margin: 0 auto 18px;
+  padding: 0 12px;
+}
+
+.panel {
+  background: var(--paper);
+  padding: 16px;
+}
+
+.panel-title {
+  margin-bottom: 12px;
+  color: var(--cream);
+  background: var(--deep);
+  border: 3px solid var(--line);
+  padding: 7px 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.panel-title.small {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.selector-panel label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  color: var(--cream);
+  background: var(--deep);
+  border: 3px solid var(--line);
+}
+
+.quick-facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.quick-facts p,
+.note,
+.sim-text {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.32);
+  border-left: 5px solid var(--red);
+}
+
+.panel-heading,
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.retro-button {
+  min-height: 40px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 3px solid var(--line);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.7), inset -3px -3px 0 rgba(0, 0, 0, 0.25), 3px 3px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.retro-button:active,
+.retro-button.active {
+  color: var(--cream);
+  background: var(--red);
+  transform: translate(2px, 2px);
+  box-shadow: inset -2px -2px 0 rgba(255, 255, 255, 0.2), inset 2px 2px 0 rgba(0, 0, 0, 0.25), 1px 1px 0 var(--shadow);
+}
+
+.atom-stage,
+.simulation-board {
+  position: relative;
+  overflow: hidden;
+  min-height: 430px;
+  background:
+    linear-gradient(rgba(8, 47, 59, 0.88), rgba(8, 47, 59, 0.88)),
+    repeating-linear-gradient(0deg, transparent 0, transparent 18px, rgba(42, 161, 152, 0.18) 19px);
+  border: 4px solid var(--line);
+  color: var(--cream);
+}
+
+.atom-stage {
+  aspect-ratio: 1.18 / 1;
+}
+
+.shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 2px dashed rgba(242, 231, 201, 0.38);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.shell.valence {
+  border: 3px solid var(--yellow);
+  box-shadow: 0 0 16px rgba(240, 200, 75, 0.7);
+}
+
+.shell-label,
+.atom-label {
+  position: absolute;
+  z-index: 3;
+  padding: 3px 6px;
+  color: var(--cream);
+  background: var(--red);
+  border: 2px solid var(--line);
+  font-size: 0.72rem;
+}
+
+.nucleus {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #9f3f50, #511b27);
+  border: 4px solid var(--yellow);
+  box-shadow: 0 0 22px rgba(240, 200, 75, 0.35);
+}
+
+.particle,
+.electron {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  font-weight: 700;
+}
+
+.particle {
+  width: 24px;
+  height: 24px;
+  font-size: 0.76rem;
+}
+
+.proton {
+  background: #d3544f;
+  color: #fff7d2;
+}
+
+.neutron {
+  background: #b7b09b;
+  color: #12343a;
+}
+
+.electron {
+  width: 20px;
+  height: 20px;
+  color: #061a1e;
+  background: var(--teal);
+  font-size: 0.8rem;
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.85);
+}
+
+.electron.valence-electron {
+  background: var(--yellow);
+  box-shadow: 0 0 16px rgba(240, 200, 75, 0.95);
+}
+
+.ion-box {
+  margin-top: 14px;
+}
+
+.button-row,
+.tab-buttons,
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-line {
+  margin: 12px 0 8px;
+  color: var(--cream);
+  background: var(--deep);
+  border: 3px solid var(--line);
+  padding: 10px;
+}
+
+.data-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.data-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.9fr) 1.1fr;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-bottom: 2px solid rgba(16, 43, 44, 0.28);
+}
+
+.data-row strong {
+  color: var(--red);
+}
+
+.explanation-box {
+  margin-top: 14px;
+  padding: 12px;
+  color: var(--cream);
+  background: var(--deep);
+  border: 3px solid var(--line);
+}
+
+.what-panel,
+.lower-lab,
+.lab-footer {
+  max-width: 1280px;
+  margin: 0 auto 18px;
+}
+
+.what-panel {
+  color: var(--cream);
+  background: var(--deep-2);
+}
+
+.lower-lab {
+  padding: 16px;
+}
+
+.simulation-board {
+  min-height: 300px;
+  margin-bottom: 12px;
+}
+
+.sim-atom,
+.charge,
+.metal-ion,
+.thermal-particle,
+.wire-electron {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+}
+
+.sim-atom {
+  width: 94px;
+  height: 94px;
+  color: var(--cream);
+  background: var(--red);
+}
+
+.small-electron {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 2px solid var(--line);
+  box-shadow: 0 0 12px rgba(240, 200, 75, 0.8);
+}
+
+.arrow {
+  position: absolute;
+  height: 4px;
+  background: var(--yellow);
+  transform-origin: left center;
+}
+
+.arrow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  border-left: 13px solid var(--yellow);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+.bond-label {
+  position: absolute;
+  padding: 7px 9px;
+  color: var(--cream);
+  background: var(--deep);
+  border: 2px solid var(--line);
+}
+
+.moving-transfer {
+  animation: transfer 1.2s ease-in-out forwards;
+}
+
+@keyframes transfer {
+  from { left: 25%; top: 38%; }
+  to { left: 69%; top: 38%; }
+}
+
+.shared-glow {
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 8px rgba(240, 200, 75, 0.5); }
+  to { box-shadow: 0 0 26px rgba(240, 200, 75, 1); }
+}
+
+.metal-ion {
+  width: 54px;
+  height: 54px;
+  color: var(--cream);
+  background: var(--red);
+}
+
+.free-electron {
+  animation: wander 4s linear infinite;
+}
+
+.voltage .free-electron {
+  animation: drift 1.7s linear infinite;
+}
+
+@keyframes wander {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(18px, -12px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-20px); }
+  to { transform: translateX(120px); }
+}
+
+.charge {
+  width: 58px;
+  height: 58px;
+  color: var(--cream);
+  background: var(--red);
+  font-size: 1.4rem;
+}
+
+.charge.negative,
+.wire-electron,
+.thermal-particle {
+  background: var(--teal);
+}
+
+.wire {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 46%;
+  height: 70px;
+  background: #6f7f80;
+  border: 4px solid var(--line);
+}
+
+.battery {
+  position: absolute;
+  left: 5%;
+  top: 38%;
+  width: 55px;
+  height: 110px;
+  color: var(--cream);
+  background: var(--red);
+  border: 4px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+
+.wire-electron {
+  width: 18px;
+  height: 18px;
+  color: #061a1e;
+}
+
+.current-on .wire-electron {
+  animation: wireDrift 1.4s linear infinite;
+}
+
+@keyframes wireDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(180px); }
+}
+
+.state-box {
+  position: absolute;
+  top: 15%;
+  width: 28%;
+  height: 68%;
+  border: 3px solid var(--cream);
+}
+
+.state-box h3 {
+  padding: 6px;
+  color: var(--ink);
+  background: var(--yellow);
+  text-align: center;
+}
+
+.thermal-particle {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+.temp-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream);
+  background: var(--deep);
+  border: 3px solid var(--line);
+  padding: 10px;
+}
+
+.lab-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 14px;
+  color: var(--cream);
+  background: var(--deep);
+}
+
+.lab-footer span {
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(242, 231, 201, 0.35);
+}
+
+@media (max-width: 1050px) {
+  .lab-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-heading,
+  .section-head {
+    flex-direction: column;
+  }
+
+  .atom-stage {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 620px) {
+  .lab-header {
+    margin: 10px;
+  }
+
+  .atom-stage,
+  .simulation-board {
+    min-height: 360px;
+  }
+
+  .data-row {
+    grid-template-columns: 1fr;
+  }
+}

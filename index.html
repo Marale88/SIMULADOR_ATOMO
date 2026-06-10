@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Retrô da Matéria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <header class="lab-header">
+    <p class="eyebrow">Simulador Retrô da Matéria</p>
+    <h1>LABORATÓRIO RETRÔ DA MATÉRIA</h1>
+    <h2>Do átomo à eletricidade, calor e ligações químicas</h2>
+    <p>Escolha um elemento, observe suas partículas e veja como os elétrons explicam íons, ligações, condutividade, corrente elétrica e temperatura.</p>
+  </header>
+
+  <main class="lab-shell">
+    <aside class="panel selector-panel">
+      <div class="panel-title">Elementos</div>
+      <label for="elementSelect">Selecionar elemento</label>
+      <select id="elementSelect"></select>
+
+      <div class="quick-facts">
+        <p>Prótons definem o elemento.</p>
+        <p>Elétrons participam das ligações.</p>
+        <p>Condutores possuem cargas móveis.</p>
+      </div>
+    </aside>
+
+    <section class="panel atom-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="panel-title">Modelo do Átomo</div>
+          <p id="atomSubtitle">Camadas, núcleo e elétrons de valência</p>
+        </div>
+        <button id="toggleLabels" class="retro-button" type="button">Mostrar rótulos</button>
+      </div>
+
+      <div class="atom-stage" id="atomStage" aria-label="Representação visual do átomo"></div>
+
+      <section class="ion-box">
+        <div class="panel-title small">Modo Íon</div>
+        <div class="button-row">
+          <button id="loseElectron" class="retro-button" type="button">Perder 1 elétron</button>
+          <button id="gainElectron" class="retro-button" type="button">Ganhar 1 elétron</button>
+          <button id="resetIon" class="retro-button" type="button">Átomo neutro</button>
+        </div>
+        <p id="ionStatus" class="status-line"></p>
+        <p class="note">Em Química básica, normalmente quem entra ou sai são os elétrons. Se o número de prótons mudasse, o elemento químico mudaria.</p>
+      </section>
+    </section>
+
+    <aside class="panel info-panel">
+      <div class="panel-title">Dados do Elemento</div>
+      <div id="elementInfo" class="data-grid"></div>
+      <div class="explanation-box">
+        <h3>Explicação</h3>
+        <p id="elementExplanation"></p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="panel what-panel">
+    <div class="panel-title">O que estou vendo?</div>
+    <p id="whatSeeing"></p>
+  </section>
+
+  <section class="panel lower-lab">
+    <div class="section-head">
+      <div>
+        <div class="panel-title">Ligações Químicas</div>
+        <p>Compare transferência, compartilhamento e elétrons deslocalizados.</p>
+      </div>
+      <div class="tab-buttons" role="tablist" aria-label="Tipos de ligações químicas">
+        <button class="retro-button active" data-bond="ionic" type="button">Ligação iônica</button>
+        <button class="retro-button" data-bond="covalent" type="button">Ligação covalente</button>
+        <button class="retro-button" data-bond="metallic" type="button">Ligação metálica</button>
+      </div>
+    </div>
+
+    <div class="simulation-board" id="bondBoard"></div>
+    <div class="sim-actions" id="bondActions"></div>
+    <p class="sim-text" id="bondText"></p>
+  </section>
+
+  <section class="panel lower-lab">
+    <div class="section-head">
+      <div>
+        <div class="panel-title">Conexão com a Física</div>
+        <p>O comportamento elétrico e térmico aparece quando olhamos as partículas.</p>
+      </div>
+      <div class="tab-buttons" role="tablist" aria-label="Temas de física">
+        <button class="retro-button active" data-physics="electrostatic" type="button">Eletrostática</button>
+        <button class="retro-button" data-physics="electrodynamic" type="button">Eletrodinâmica</button>
+        <button class="retro-button" data-physics="thermo" type="button">Termodinâmica</button>
+      </div>
+    </div>
+
+    <div class="simulation-board physics-board" id="physicsBoard"></div>
+    <div class="sim-actions" id="physicsActions"></div>
+    <p class="sim-text" id="physicsText"></p>
+  </section>
+
+  <footer class="lab-footer">
+    <span>Matéria é tudo que possui massa e ocupa espaço.</span>
+    <span>Cargas opostas se atraem.</span>
+    <span>Temperatura é agitação média das partículas.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
